@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-saffron: #FF9933;
+  --color-india-green: #138808;
+  --color-india-blue: #000080;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+  
+  .tricolor-gradient {
+    @apply bg-gradient-to-r from-[--color-saffron] via-white to-[--color-india-green];
+  }
+  
+  .tricolor-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[--color-saffron] via-gray-200 to-[--color-india-green];
+  }
+  
+  .neon-high {
+    @apply text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.8)];
+  }
+  
+  .neon-med {
+    @apply text-yellow-500 drop-shadow-[0_0_8px_rgba(234,179,8,0.8)];
+  }
+  
+  .neon-low {
+    @apply text-green-500 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)];
+  }
+}
+
+html, body {
+  @apply bg-slate-900 text-white min-h-screen font-sans antialiased overflow-x-hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
